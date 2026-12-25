@@ -29,12 +29,16 @@ repository is <https://github.com/TranNhuomedu/agriprice-rag> (tag `v1.0-paper1`
 | `data/sft/` | the 603 question–SQL training pairs of the text-to-SQL model and its held-out families; `data/sft_leak*/` the leakage controls |
 | `data/sft_extract/` | the 318 passage–IR pairs of the fine-tuned extractor (control viii) |
 | `run_paper2_*.bat` | the exact Windows scripts that produced the reported runs, one per experiment round |
+| `release_assets/` | the raw result folders of every reported run (`paper2_results_all.zip`), the benchmarks and corpora as one archive, and the two WFP extracts |
 
 Not in the repository (large or generated; see below for how to rebuild them): the price databases (`data/*.db`), the
 fine-tuned adapters (`models/`) and the result folders (`results/`). The per-question prediction files, traces and
-`summary.json` of every configuration and seed reported in the paper (184 result folders), together with the two WFP
-CSV extracts used, are archived on Zenodo (DOI to be added at publication); `stats.py`, `cluster_stats.py` and
-`answer_audit.py` regenerate every table from them. The WFP data are downloaded from the Humanitarian Data Exchange;
+`summary.json` of every configuration and seed reported in the paper (184 result folders) are in
+`release_assets/paper2_results_all.zip` (22 MB, 916 files); `release_assets/` also holds the benchmarks and corpora as
+a single archive (`paper2_benchmarks_and_corpora.zip`) and the two WFP CSV extracts used (`wfp_raw_extracts.zip`),
+frozen as downloaded since the live HDX files change. Release `v1.0`
+(<https://github.com/TranNhuomedu/mixedrule-qa/releases/tag/v1.0>) is the revision the paper reports; `stats.py`,
+`cluster_stats.py` and `answer_audit.py` regenerate every table from the prediction files. The WFP data are downloaded from the Humanitarian Data Exchange;
 the models are trained in minutes with the scripts here.
 
 ## Setup (Windows or Linux)
