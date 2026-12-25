@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Large or generated artefacts: NOT in the repository (see README for how to rebuild them)
+models/
+data/*.db
+data/raw/
+results/
+zenodo/
+paper/
+paper2/
+.agents/
+indep/
+indep/*/outputs.jsonl
+user_study/participant_*.csv
+user_study/participant_*.xlsx
+user_study/key_*.csv
+user_study/post_study.csv
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,15 @@
+# Core (CPU is enough for data prep, benchmark, forecasting and evaluation)
+pandas>=2.0
+numpy
+scikit-learn
+openai>=1.30
+sentence-transformers>=3.0     # BAAI/bge-m3 dense retrieval (falls back to TF-IDF if missing)
+streamlit>=1.30                # dashboard UI (agrisme_open/app.py)
+# Fine-tuning on RTX 5080 (Blackwell) -- install torch for CUDA 12.8 first:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+transformers>=4.51
+peft>=0.15
+trl>=0.17
+datasets
+bitsandbytes>=0.45.5
+accelerate

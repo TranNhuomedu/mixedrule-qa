@@ -1,0 +1,396 @@
+{
+ "h1_cho_gia_cao": {
+  "source": "human_policy.md",
+  "keywords": [
+   "chợ giá cao",
+   "từ 15% trở lên"
+  ],
+  "metric": "avg_price",
+  "entity": "market",
+  "window": {
+   "length": 3,
+   "unit": "month",
+   "anchor": "latest"
+  },
+  "reference": {
+   "scope": "national"
+  },
+  "operator": ">=",
+  "threshold": {
+   "value": 15,
+   "unit": "percent",
+   "relative_to": "reference"
+  },
+  "aggregate_over": null,
+  "verdict_labels": {
+   "true": "chợ giá cao",
+   "false": "không phải chợ giá cao"
+  },
+  "question_cues": [
+   "chợ giá cao",
+   "nhóm \"chợ giá cao\"",
+   "danh sách chợ giá cao",
+   "ngưỡng 15%"
+  ],
+  "question_templates": {
+   "vi": [
+    "Theo quy định của công ty, hiện {m} có thuộc nhóm \"chợ giá cao\" đối với {c} không?",
+    "Giá {c} bình quân 3 tháng gần nhất tại {m} cao hơn hay thấp hơn bình quân cả nước bao nhiêu phần trăm, và có chạm ngưỡng 15% để bị xếp loại chợ giá cao không?",
+    "Tháng này Phòng Thu mua có phải đưa {m} vào danh sách chợ giá cao đối với {c} không?"
+   ]
+  }
+ },
+ "h2_cho_uu_tien": {
+  "source": "human_policy.md",
+  "keywords": [
+   "chợ ưu tiên thu mua",
+   "quý dương lịch gần nhất"
+  ],
+  "metric": "avg_price",
+  "entity": "market",
+  "window": {
+   "length": 1,
+   "unit": "quarter",
+   "anchor": "previous_calendar_quarter"
+  },
+  "reference": {
+   "scope": "national"
+  },
+  "operator": "<",
+  "threshold": {
+   "value": -10,
+   "unit": "percent",
+   "relative_to": "reference"
+  },
+  "aggregate_over": null,
+  "verdict_labels": {
+   "true": "chợ ưu tiên thu mua",
+   "false": "không phải chợ ưu tiên thu mua"
+  },
+  "question_cues": [
+   "chợ ưu tiên thu mua",
+   "chợ ưu tiên",
+   "ưu tiên thu mua"
+  ],
+  "question_templates": {
+   "vi": [
+    "Hiện {m} có nằm trong danh sách chợ ưu tiên thu mua đối với {c} theo quy định của ta không?",
+    "Trong quý vừa kết thúc, giá {c} tại {m} thấp hơn bình quân cả nước bao nhiêu phần trăm, và như vậy có đủ điều kiện để Trưởng phòng Thu mua đưa vào danh sách chợ ưu tiên không?",
+    "Nếu công ty muốn tăng mua {c}, {m} có được coi là chợ ưu tiên thu mua trong quý này không?"
+   ]
+  }
+ },
+ "h3_watch_list": {
+  "source": "human_policy.md",
+  "keywords": [
+   "watch list",
+   "2,000 VND/kg above the national average"
+  ],
+  "metric": "avg_price",
+  "entity": "market",
+  "window": {
+   "length": 6,
+   "unit": "month",
+   "anchor": "latest"
+  },
+  "reference": {
+   "scope": "national"
+  },
+  "operator": ">",
+  "threshold": {
+   "value": 2000,
+   "unit": "absolute",
+   "relative_to": "reference"
+  },
+  "aggregate_over": null,
+  "verdict_labels": {
+   "true": "on the watch list",
+   "false": "not on the watch list"
+  },
+  "question_cues": [
+   "watch list",
+   "watch-list"
+  ],
+  "question_templates": {
+   "en": [
+    "Is {m} currently on the watch list for {c} under our pricing policy?",
+    "By how many VND/kg is the 6-month average price of {c} at {m} above or below the national average, and does that put the market on the watch list?",
+    "Does the Finance Manager need to include {m} in this quarter's watch-list review for {c}?"
+   ]
+  }
+ },
+ "h4_dem_cho_gia_cao": {
+  "source": "human_policy.md",
+  "keywords": [
+   "từ 3 chợ trở lên",
+   "chợ giá cao"
+  ],
+  "metric": "avg_price",
+  "entity": "market",
+  "window": {
+   "length": 3,
+   "unit": "month",
+   "anchor": "latest"
+  },
+  "reference": {
+   "scope": "national"
+  },
+  "operator": ">=",
+  "threshold": {
+   "value": 15,
+   "unit": "percent",
+   "relative_to": "reference"
+  },
+  "aggregate_over": "market",
+  "verdict_labels": {
+   "true": "chợ giá cao",
+   "false": "không phải chợ giá cao"
+  },
+  "question_cues": [
+   "bao nhiêu chợ",
+   "số chợ giá cao",
+   "những chợ nào",
+   "báo cáo Ban Giám đốc"
+  ],
+  "question_templates": {
+   "vi": [
+    "Tháng này có bao nhiêu chợ bị xếp loại chợ giá cao đối với {c}, và Phòng Thu mua có phải báo cáo Ban Giám đốc không?",
+    "Số chợ giá cao đối với {c} hiện nay đã đến mức phải lập báo cáo theo quy định chưa?",
+    "Những chợ nào đang là chợ giá cao đối với {c}, và tổng số đó có từ 3 chợ trở lên không?"
+   ]
+  }
+ },
+ "h5_low_cost_source": {
+  "source": "human_policy.md",
+  "keywords": [
+   "no low-cost source",
+   "at least 20% below the national average"
+  ],
+  "metric": "avg_price",
+  "entity": "market",
+  "window": {
+   "length": 1,
+   "unit": "month",
+   "anchor": "latest"
+  },
+  "reference": {
+   "scope": "national"
+  },
+  "operator": "<=",
+  "threshold": {
+   "value": -20,
+   "unit": "percent",
+   "relative_to": "reference"
+  },
+  "aggregate_over": "market",
+  "verdict_labels": {
+   "true": "low-cost market",
+   "false": "not a low-cost market"
+  },
+  "question_cues": [
+   "low-cost",
+   "no low-cost source",
+   "re-approved"
+  ],
+  "question_templates": {
+   "en": [
+    "How many markets currently have {c} priced at least 20% below the national average, and is {c} marked \"no low-cost source\" this month?",
+    "Under our policy, does the procurement plan for {c} need to be re-approved by the Purchasing Manager this month?",
+    "Are there at least 2 low-cost markets for {c} this month, and which ones are they?"
+   ]
+  }
+ },
+ "h6_tam_dung_hop_dong": {
+  "source": "human_policy.md",
+  "keywords": [
+   "tạm dừng ký hợp đồng mua mới",
+   "tăng từ 25% trở lên trong vòng 3 tháng"
+  ],
+  "metric": "pct_change",
+  "entity": "commodity",
+  "window": {
+   "length": 3,
+   "unit": "month",
+   "anchor": "latest"
+  },
+  "reference": null,
+  "operator": ">=",
+  "threshold": {
+   "value": 25,
+   "unit": "percent",
+   "relative_to": null
+  },
+  "verdict_labels": {
+   "true": "tạm dừng ký hợp đồng mua mới",
+   "false": "không tạm dừng"
+  },
+  "question_cues": [
+   "tạm dừng ký hợp đồng",
+   "tạm dừng mua",
+   "quy tắc tạm dừng",
+   "ngưỡng 25%"
+  ],
+  "question_templates": {
+   "vi": [
+    "Theo quy định, hiện công ty có đang phải tạm dừng ký hợp đồng mua mới {c} không?",
+    "Giá bình quân cả nước của {c} đã tăng bao nhiêu phần trăm trong 3 tháng qua, và có vượt ngưỡng 25% dẫn đến tạm dừng mua không?",
+    "Nếu muốn ký hợp đồng mua {c} tháng này thì có cần xin phê duyệt của Giám đốc theo quy tắc tạm dừng không?"
+   ]
+  }
+ },
+ "h7_hop_tang_mua": {
+  "source": "human_policy.md",
+  "keywords": [
+   "họp xem xét việc tăng lượng mua",
+   "giảm trên 15% so với cùng tháng năm trước"
+  ],
+  "metric": "pct_change",
+  "entity": "market",
+  "window": {
+   "length": 12,
+   "unit": "month",
+   "anchor": "latest"
+  },
+  "reference": null,
+  "operator": "<",
+  "threshold": {
+   "value": -15,
+   "unit": "percent",
+   "relative_to": null
+  },
+  "verdict_labels": {
+   "true": "phải họp xem xét tăng lượng mua",
+   "false": "không phải họp"
+  },
+  "question_cues": [
+   "họp xem xét",
+   "tăng lượng mua",
+   "tăng mua",
+   "so với cùng kỳ năm trước",
+   "cùng tháng năm ngoái"
+  ],
+  "question_templates": {
+   "vi": [
+    "Giá {c} tại {m} tháng này so với cùng tháng năm ngoái thay đổi bao nhiêu phần trăm, và Phòng Kế hoạch có phải họp xem xét tăng mua không?",
+    "Theo quy định của ta, {m} có thuộc diện phải họp xem xét tăng lượng mua {c} trong tháng này không?",
+    "Giá {c} ở {m} có giảm quá 15% so với cùng kỳ năm trước không?"
+   ]
+  }
+ },
+ "h9_gia_tran": {
+  "source": "human_policy.md",
+  "keywords": [
+   "Giá trần thu mua",
+   "Giá tham chiếu của một mặt hàng"
+  ],
+  "metric": "avg_price",
+  "entity": "commodity",
+  "formula": "(bq_3thang + bq_12thang) / 2 * 1.10",
+  "quantities": {
+   "bq_3thang": {
+    "window": {
+     "length": 3,
+     "unit": "month",
+     "anchor": "latest"
+    }
+   },
+   "bq_12thang": {
+    "window": {
+     "length": 12,
+     "unit": "month",
+     "anchor": "latest"
+    }
+   }
+  },
+  "question_cues": [
+   "giá trần thu mua",
+   "giá tham chiếu",
+   "giá trần"
+  ],
+  "question_templates": {
+   "vi": [
+    "Giá tham chiếu và giá trần thu mua của {c} tại thời điểm hiện nay là bao nhiêu đồng/kg?",
+    "Theo công thức của công ty, giá trần thu mua {c} tháng này được tính ra bao nhiêu?"
+   ]
+  }
+ },
+ "h10_price_index": {
+  "source": "human_policy.md",
+  "keywords": [
+   "market price index",
+   "multiplied by 100"
+  ],
+  "metric": "avg_price",
+  "entity": "market",
+  "formula": "avg_3m_market / avg_3m_market_last_year * 100",
+  "quantities": {
+   "avg_3m_market": {
+    "window": {
+     "length": 3,
+     "unit": "month",
+     "anchor": "latest"
+    },
+    "scope": "subject"
+   },
+   "avg_3m_market_last_year": {
+    "window": {
+     "length": 3,
+     "unit": "month",
+     "anchor": "previous_year_same_window"
+    },
+    "scope": "subject"
+   }
+  },
+  "question_cues": [
+   "price index",
+   "index rule",
+   "recommended source"
+  ],
+  "question_templates": {
+   "en": [
+    "What is the current market price index of {c} at {m}, and does a new purchase there need the Deputy Director's approval?",
+    "Is {m} a \"recommended source\" for {c} right now according to our index rule?",
+    "How does the 3-month average price of {c} at {m} compare with the same period last year, expressed as our market price index?"
+   ]
+  }
+ },
+ "h11_gia_du_toan": {
+  "source": "human_policy.md",
+  "keywords": [
+   "Giá dự toán của một mặt hàng cho kỳ tiếp theo",
+   "6 tháng liền trước"
+  ],
+  "metric": "avg_price",
+  "entity": "commodity",
+  "formula": "bq_6thang * (bq_6thang / bq_6thang_truoc)",
+  "quantities": {
+   "bq_6thang": {
+    "window": {
+     "length": 6,
+     "unit": "month",
+     "anchor": "latest"
+    }
+   },
+   "bq_6thang_truoc": {
+    "window": {
+     "length": 6,
+     "unit": "month",
+     "anchor": "previous_window"
+    }
+   }
+  },
+  "question_cues": [
+   "giá dự toán",
+   "ngân sách thu mua",
+   "kỳ tới",
+   "kỳ tiếp theo"
+  ],
+  "question_templates": {
+   "vi": [
+    "Giá dự toán của {c} cho kỳ tới theo công thức của Phòng Tài chính là bao nhiêu đồng/kg?",
+    "Giá bình quân cả nước 6 tháng gần nhất của {c} tăng hay giảm bao nhiêu so với 6 tháng liền trước, và từ đó giá dự toán tính ra bao nhiêu?",
+    "Để lập ngân sách thu mua {c}, Phòng Tài chính nên dùng giá dự toán là bao nhiêu tại thời điểm này?"
+   ]
+  }
+ }
+}

@@ -1,0 +1,424 @@
+{
+ "cheap_market": {
+  "source": "extended_rules.md",
+  "keywords": [
+   "classified as \"cheap\"",
+   "5 percent below the national average"
+  ],
+  "metric": "avg_price",
+  "entity": "market",
+  "window": {
+   "length": 9,
+   "unit": "month",
+   "anchor": "latest"
+  },
+  "reference": {
+   "scope": "national"
+  },
+  "operator": "<=",
+  "threshold": {
+   "value": -5,
+   "unit": "percent",
+   "relative_to": "reference"
+  },
+  "aggregate_over": null,
+  "verdict_labels": {
+   "true": "cheap",
+   "false": "not cheap"
+  },
+  "question_cues": [
+   "cheap market",
+   "a cheap",
+   "cheap for",
+   "classified as cheap",
+   "thị trường rẻ",
+   "xếp loại rẻ",
+   "rẻ đối với"
+  ],
+  "passage_template": "A market is classified as \"cheap\" for a commodity when its average {pt} price over the last {n} months is at least {th} percent {dirw} the national average over the same period.",
+  "question_templates": {
+   "en": [
+    "According to our procurement rules, is {m} currently a cheap market for {c}?",
+    "Does the {pt} price of {c} in {m} make it a cheap market under the rule in our documents?",
+    "Using the definition in our rules, would you classify {m} as cheap for {c}?"
+   ],
+   "vi": [
+    "Theo quy tắc mua hàng, {m} hiện có phải là thị trường rẻ đối với {c} không?",
+    "Theo định nghĩa trong tài liệu, {m} có được xếp loại rẻ đối với {c} không?"
+   ]
+  }
+ },
+ "count_cheap_markets": {
+  "source": "extended_rules.md",
+  "keywords": [
+   "classified as \"cheap\"",
+   "5 percent below the national average"
+  ],
+  "metric": "avg_price",
+  "entity": "market",
+  "window": {
+   "length": 9,
+   "unit": "month",
+   "anchor": "latest"
+  },
+  "reference": {
+   "scope": "national"
+  },
+  "operator": "<=",
+  "threshold": {
+   "value": -5,
+   "unit": "percent",
+   "relative_to": "reference"
+  },
+  "aggregate_over": "market",
+  "verdict_labels": {
+   "true": "cheap",
+   "false": "not cheap"
+  },
+  "question_cues": [
+   "how many markets",
+   "cheap",
+   "bao nhiêu thị trường",
+   "rẻ"
+  ],
+  "passage_template": "A market is classified as \"cheap\" for a commodity when its average {pt} price over the last {n} months is at least {th} percent {dirw} the national average over the same period.",
+  "question_templates": {
+   "en": [
+    "According to our procurement rules, how many markets are currently classified as cheap for {c}?",
+    "How many markets meet the definition of a cheap market for {c} under the rule in our documents?",
+    "Under our rules, how many markets count as cheap for {c} right now?"
+   ],
+   "vi": [
+    "Theo quy tắc mua hàng, hiện có bao nhiêu thị trường được xếp loại rẻ đối với {c}?"
+   ]
+  }
+ },
+ "price_spike": {
+  "source": "extended_rules.md",
+  "keywords": [
+   "price spike is declared",
+   "12 percent or more over two months"
+  ],
+  "metric": "pct_change",
+  "entity": "commodity",
+  "window": {
+   "length": 2,
+   "unit": "month",
+   "anchor": "latest"
+  },
+  "reference": null,
+  "operator": ">=",
+  "threshold": {
+   "value": 12,
+   "unit": "percent",
+   "relative_to": null
+  },
+  "verdict_labels": {
+   "true": "price spike",
+   "false": "no price spike"
+  },
+  "question_cues": [
+   "price spike",
+   "spike",
+   "tăng giá đột biến",
+   "đột biến"
+  ],
+  "passage_template": "A price spike is declared for a commodity when its {pt} price has {verb_pp} by {th} percent or more over {n} months.",
+  "question_templates": {
+   "en": [
+    "Under the rule in our documents, is a price spike currently declared for {c}?",
+    "Does the recent change in the {pt} price of {c} meet the definition of a price spike in our rules?",
+    "According to our rules, should we declare a price spike for {c} right now?"
+   ],
+   "vi": [
+    "Theo quy tắc trong tài liệu, hiện có được tuyên bố tăng giá đột biến đối với {c} không?"
+   ]
+  }
+ },
+ "price_slump": {
+  "source": "extended_rules.md",
+  "keywords": [
+   "slump is declared",
+   "fallen by more than 6 percent over the last quarter"
+  ],
+  "metric": "pct_change",
+  "entity": "commodity",
+  "window": {
+   "length": 1,
+   "unit": "quarter",
+   "anchor": "latest"
+  },
+  "reference": null,
+  "operator": "<",
+  "threshold": {
+   "value": -6,
+   "unit": "percent",
+   "relative_to": null
+  },
+  "verdict_labels": {
+   "true": "slump",
+   "false": "no slump"
+  },
+  "question_cues": [
+   "slump",
+   "sụt giá"
+  ],
+  "passage_template": "A slump is declared for a commodity when its {pt} price has {verb_pp} by more than {th} percent over the last {n_months} months.",
+  "question_templates": {
+   "en": [
+    "Under the rule in our documents, is a slump currently declared for {c}?",
+    "According to our rules, does the recent change in the {pt} price of {c} count as a slump?",
+    "Should we declare a slump for {c} right now under our rules?"
+   ],
+   "vi": [
+    "Theo quy tắc trong tài liệu, hiện có được tuyên bố sụt giá đối với {c} không?"
+   ]
+  }
+ },
+ "reserve_price": {
+  "source": "extended_rules.md",
+  "keywords": [
+   "reserve price for tenders",
+   "increased by five percent"
+  ],
+  "metric": "avg_price",
+  "entity": "commodity",
+  "formula": "last_3m * 1.05",
+  "quantities": {
+   "last_3m": {
+    "window": {
+     "length": 3,
+     "unit": "month",
+     "anchor": "latest"
+    }
+   }
+  },
+  "question_cues": [
+   "reserve price",
+   "tender",
+   "giá sàn",
+   "reserve-price",
+   "tender rule"
+  ],
+  "question_templates": {
+   "en": [
+    "Under our tender rules, what reserve price applies to {c}?",
+    "Using the reserve-price rule in our documents, what reserve price should we set for {c}?",
+    "Apply the tender rule to {c}: what is the reserve price?"
+   ],
+   "vi": [
+    "Theo quy tắc trong tài liệu, giá sàn đấu thầu cho {c} là bao nhiêu?"
+   ]
+  }
+ },
+ "seasonal_index": {
+  "source": "extended_rules.md",
+  "keywords": [
+   "seasonal index for the next quarter",
+   "expressed in percent"
+  ],
+  "metric": "avg_price",
+  "entity": "commodity",
+  "formula": "same_quarter_last_year / last_12m * 100",
+  "quantities": {
+   "same_quarter_last_year": {
+    "window": {
+     "length": 1,
+     "unit": "quarter",
+     "anchor": "same_quarter_previous_year"
+    }
+   },
+   "last_12m": {
+    "window": {
+     "length": 12,
+     "unit": "month",
+     "anchor": "latest"
+    }
+   }
+  },
+  "question_cues": [
+   "seasonal index",
+   "chỉ số mùa vụ",
+   "seasonal-index"
+  ],
+  "question_templates": {
+   "en": [
+    "Under our rules, what seasonal index does {c} get for the next quarter?",
+    "Apply the seasonal-index rule in our documents to {c}: what value do we get for next quarter?",
+    "Using our rules, compute the seasonal index of {c} for the coming quarter."
+   ],
+   "vi": [
+    "Theo quy tắc trong tài liệu, chỉ số mùa vụ của {c} cho quý tới là bao nhiêu?"
+   ]
+  }
+ },
+ "price_gap": {
+  "source": "extended_rules.md",
+  "keywords": [
+   "procurement price gap",
+   "same three months one year earlier"
+  ],
+  "metric": "avg_price",
+  "entity": "commodity",
+  "formula": "last_3m - same_3m_last_year",
+  "quantities": {
+   "last_3m": {
+    "window": {
+     "length": 3,
+     "unit": "month",
+     "anchor": "latest"
+    }
+   },
+   "same_3m_last_year": {
+    "window": {
+     "length": 3,
+     "unit": "month",
+     "anchor": "previous_year_same_window"
+    }
+   }
+  },
+  "question_cues": [
+   "price gap",
+   "chênh lệch giá",
+   "price-gap"
+  ],
+  "question_templates": {
+   "en": [
+    "Under our rules, how large is the procurement price gap for {c}?",
+    "Apply the price-gap rule in our documents to {c}: what is the gap?",
+    "Using our rules, give the current procurement price gap of {c}."
+   ],
+   "vi": [
+    "Theo quy tắc trong tài liệu, chênh lệch giá mua của {c} hiện là bao nhiêu?"
+   ]
+  }
+ },
+ "smoothed_budget": {
+  "source": "extended_rules.md",
+  "keywords": [
+   "smoothed budget for the next quarter",
+   "mean of the average"
+  ],
+  "metric": "avg_price",
+  "entity": "commodity",
+  "formula": "(last_3m + last_12m) / 2",
+  "quantities": {
+   "last_3m": {
+    "window": {
+     "length": 3,
+     "unit": "month",
+     "anchor": "latest"
+    }
+   },
+   "last_12m": {
+    "window": {
+     "length": 12,
+     "unit": "month",
+     "anchor": "latest"
+    }
+   }
+  },
+  "question_cues": [
+   "smoothed budget",
+   "ngân sách làm trơn",
+   "smoothed-budget"
+  ],
+  "question_templates": {
+   "en": [
+    "Under our rules, what smoothed budget applies to {c} for the next quarter?",
+    "Apply the smoothed-budget rule in our documents to {c}: what price should we plan with?",
+    "Using our rules, give the smoothed budget price for {c}."
+   ],
+   "vi": [
+    "Theo quy tắc trong tài liệu, ngân sách làm trơn cho {c} quý tới là bao nhiêu?"
+   ]
+  }
+ },
+ "escalation_reference": {
+  "source": "extended_rules.md",
+  "keywords": [
+   "escalation reference",
+   "six months before it"
+  ],
+  "metric": "avg_price",
+  "entity": "commodity",
+  "formula": "last_6m * (last_6m / prior_6m)",
+  "quantities": {
+   "last_6m": {
+    "window": {
+     "length": 6,
+     "unit": "month",
+     "anchor": "latest"
+    }
+   },
+   "prior_6m": {
+    "window": {
+     "length": 6,
+     "unit": "month",
+     "anchor": "previous_window"
+    }
+   }
+  },
+  "question_cues": [
+   "escalation reference",
+   "escalation",
+   "leo thang",
+   "escalation rule"
+  ],
+  "question_templates": {
+   "en": [
+    "Under our rules, what escalation reference applies to {c}?",
+    "Apply the escalation rule in our documents to {c}: what reference price results?",
+    "Using our rules, compute the escalation reference of {c}."
+   ],
+   "vi": [
+    "Theo quy tắc trong tài liệu, giá tham chiếu leo thang của {c} là bao nhiêu?"
+   ]
+  }
+ },
+ "price_premium_abs": {
+  "source": "extended_rules.md",
+  "keywords": [
+   "price premium",
+   "300 VND per kilogram"
+  ],
+  "metric": "avg_price",
+  "entity": "market",
+  "window": {
+   "length": 6,
+   "unit": "month",
+   "anchor": "latest"
+  },
+  "reference": {
+   "scope": "national"
+  },
+  "operator": ">",
+  "threshold": {
+   "value": 300,
+   "unit": "absolute",
+   "relative_to": "reference"
+  },
+  "aggregate_over": null,
+  "verdict_labels": {
+   "true": "price premium",
+   "false": "no price premium"
+  },
+  "question_cues": [
+   "price premium",
+   "premium",
+   "phụ trội giá"
+  ],
+  "passage_template": "A market carries a \"price premium\" for a commodity when its average {pt} price over the last {n} months exceeds the national average over the same period by more than {th} VND per kilogram.",
+  "question_templates": {
+   "en": [
+    "According to our rules, does {m} currently carry a price premium for {c}?",
+    "Does the {pt} price of {c} in {m} carry a price premium under the rule in our documents?",
+    "Using the definition in our rules, is there a price premium for {c} in {m}?"
+   ],
+   "vi": [
+    "Theo quy tắc trong tài liệu, {m} hiện có mang phụ trội giá đối với {c} không?"
+   ]
+  },
+  "perturb": false
+ }
+}

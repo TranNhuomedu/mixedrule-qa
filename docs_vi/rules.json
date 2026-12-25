@@ -1,0 +1,148 @@
+{
+ "expensive_market": {
+  "source": "chinh_sach_mua_hang.md",
+  "keywords": [
+   "xếp loại \"đắt\"",
+   "cao hơn mức trung bình toàn quốc"
+  ],
+  "metric": "avg_price",
+  "entity": "market",
+  "window": {
+   "length": 12,
+   "unit": "month",
+   "anchor": "latest"
+  },
+  "reference": {
+   "scope": "national"
+  },
+  "operator": ">",
+  "threshold": {
+   "value": 8,
+   "unit": "percent",
+   "relative_to": "reference"
+  },
+  "aggregate_over": null,
+  "verdict_labels": {
+   "true": "expensive",
+   "false": "not expensive"
+  },
+  "question_cues": [
+   "expensive market",
+   "an expensive",
+   "thị trường đắt",
+   "xếp loại đắt",
+   "expensive for"
+  ],
+  "passage_template": "Một thị trường được xếp loại \"đắt\" đối với một mặt hàng khi giá {pt_vi} trung bình của thị trường đó trong {n} tháng gần nhất {dirw_vi} mức trung bình toàn quốc cùng kỳ trên {th} phần trăm."
+ },
+ "count_expensive_markets": {
+  "source": "chinh_sach_mua_hang.md",
+  "keywords": [
+   "xếp loại \"đắt\"",
+   "cao hơn mức trung bình toàn quốc"
+  ],
+  "metric": "avg_price",
+  "entity": "market",
+  "window": {
+   "length": 12,
+   "unit": "month",
+   "anchor": "latest"
+  },
+  "reference": {
+   "scope": "national"
+  },
+  "operator": ">",
+  "threshold": {
+   "value": 8,
+   "unit": "percent",
+   "relative_to": "reference"
+  },
+  "aggregate_over": "market",
+  "question_cues": [
+   "how many markets",
+   "classified as expensive",
+   "bao nhiêu thị trường",
+   "how many",
+   "markets meet",
+   "bao nhiêu",
+   "bao nhiêu thị trường"
+  ],
+  "passage_keywords": [
+   "classified as \"expensive\"",
+   "8 percent above the national average"
+  ],
+  "passage_template": "Một thị trường được xếp loại \"đắt\" đối với một mặt hàng khi giá {pt_vi} trung bình của thị trường đó trong {n} tháng gần nhất {dirw_vi} mức trung bình toàn quốc cùng kỳ trên {th} phần trăm."
+ },
+ "forward_contract_approval": {
+  "source": "chinh_sach_xuat_khau_gao.md",
+  "keywords": [
+   "tăng trên 10 phần trăm trong ba tháng"
+  ],
+  "metric": "pct_change",
+  "entity": "commodity",
+  "window": {
+   "length": 3,
+   "unit": "month",
+   "anchor": "latest"
+  },
+  "reference": null,
+  "operator": ">",
+  "threshold": {
+   "value": 10,
+   "unit": "percent",
+   "relative_to": null
+  },
+  "verdict_labels": {
+   "true": "approval required",
+   "false": "no approval required"
+  },
+  "question_cues": [
+   "forward contract",
+   "approval rule",
+   "three months",
+   "hợp đồng kỳ hạn",
+   "phê duyệt"
+  ],
+  "passage_template": "Các hợp đồng kỳ hạn phải được ban giám đốc phê duyệt khi giá {pt_vi} của mặt hàng {verb_vi} trên {th} phần trăm trong {n} tháng."
+ },
+ "quarterly_budget": {
+  "source": "chinh_sach_mua_hang.md",
+  "keywords": [
+   "Ngân sách mua hàng cho quý tới",
+   "lạm phát mười hai tháng"
+  ],
+  "metric": "avg_price",
+  "entity": "commodity",
+  "formula": "same_quarter_last_year * (last_12m / prior_12m)",
+  "quantities": {
+   "same_quarter_last_year": {
+    "window": {
+     "length": 1,
+     "unit": "quarter",
+     "anchor": "same_quarter_previous_year"
+    }
+   },
+   "last_12m": {
+    "window": {
+     "length": 12,
+     "unit": "month",
+     "anchor": "latest"
+    }
+   },
+   "prior_12m": {
+    "window": {
+     "length": 12,
+     "unit": "month",
+     "anchor": "previous_window"
+    }
+   }
+  },
+  "question_cues": [
+   "budget",
+   "budgeting rule",
+   "ngân sách",
+   "next quarter",
+   "quý tới"
+  ]
+ }
+}

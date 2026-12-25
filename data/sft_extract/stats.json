@@ -1,0 +1,32 @@
+{
+ "n": 318,
+ "by_corpus": {
+  "docs_ext": 118,
+  "docs_ken": 85,
+  "docs": 115
+ },
+ "by_kind": {
+  "paraphrase_vi": 142,
+  "threshold": 39,
+  "paraphrase_en": 84,
+  "original": 18,
+  "window": 28,
+  "operator": 7
+ },
+ "rules": [
+  "cheap_market",
+  "count_cheap_markets",
+  "count_expensive_markets",
+  "escalation_reference",
+  "expensive_market",
+  "forward_contract_approval",
+  "price_gap",
+  "price_premium_abs",
+  "price_slump",
+  "price_spike",
+  "quarterly_budget",
+  "reserve_price",
+  "seasonal_index",
+  "smoothed_budget"
+ ]
+}

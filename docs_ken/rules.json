@@ -1,0 +1,69 @@
+{
+  "expensive_market": {
+    "source": "sourcing_policy.md",
+    "keywords": ["regarded as \"overpriced\"", "10 percent above the national average"],
+    "metric": "avg_price", "entity": "market",
+    "window": {"length": 6, "unit": "month", "anchor": "latest"},
+    "reference": {"scope": "national"},
+    "operator": ">",
+    "threshold": {"value": 10, "unit": "percent", "relative_to": "reference"},
+    "aggregate_over": null,
+    "verdict_labels": {"true": "overpriced", "false": "not overpriced"},
+    "question_cues": ["overpriced market", "an overpriced", "overpriced for", "regarded as overpriced"],
+    "passage_template": "A market is regarded as \"overpriced\" for a commodity when its average {pt} price over the last {n} months is more than {th} percent {dirw} the national average over the same period.",
+    "question_templates": {"en": [
+      "According to our sourcing policy, is {m} currently an overpriced market for {c}?",
+      "Is {m} regarded as overpriced for {c} under the rule in our documents?",
+      "Does the {pt} price of {c} in {m} make it an overpriced market under our sourcing policy?",
+      "Using the definition in the sourcing policy, would you call {m} overpriced for {c}?"]}
+  },
+  "count_expensive_markets": {
+    "source": "sourcing_policy.md",
+    "keywords": ["how many markets", "regarded as overpriced"],
+    "passage_keywords": ["regarded as \"overpriced\"", "10 percent above the national average"],
+    "metric": "avg_price", "entity": "market",
+    "window": {"length": 6, "unit": "month", "anchor": "latest"},
+    "reference": {"scope": "national"},
+    "operator": ">",
+    "threshold": {"value": 10, "unit": "percent", "relative_to": "reference"},
+    "aggregate_over": "market",
+    "question_cues": ["how many markets", "regarded as overpriced", "how many", "markets meet", "markets count as overpriced"],
+    "passage_template": "A market is regarded as \"overpriced\" for a commodity when its average {pt} price over the last {n} months is more than {th} percent {dirw} the national average over the same period.",
+    "question_templates": {"en": [
+      "According to our sourcing policy, how many markets are currently regarded as overpriced for {c}?",
+      "Under the rule in our documents, how many markets count as overpriced for {c} right now?",
+      "How many markets meet the sourcing policy's definition of an overpriced market for {c}?"]}
+  },
+  "forward_contract_approval": {
+    "source": "treasury_hedging_rule.md",
+    "keywords": ["rises by more than 15 percent over two months"],
+    "metric": "pct_change", "entity": "commodity",
+    "window": {"length": 2, "unit": "month", "anchor": "latest"},
+    "reference": null,
+    "operator": ">",
+    "threshold": {"value": 15, "unit": "percent", "relative_to": null},
+    "verdict_labels": {"true": "approval required", "false": "no approval required"},
+    "question_cues": ["hedging rule", "forward purchase", "finance director", "approval rule", "hedging contract", "two months"],
+    "passage_template": "Forward purchase and hedging contracts require approval by the finance director when the {pt} price of the commodity {verb} by more than {th} percent over {n} months.",
+    "question_templates": {"en": [
+      "Under our hedging rule, does a new forward purchase contract for {c} need the finance director's approval right now?",
+      "Does the recent change in the {pt} price of {c} trigger the approval rule for hedging contracts?",
+      "According to the treasury rule in our documents, is approval required for a {c} hedging contract today?"]}
+  },
+  "quarterly_budget": {
+    "source": "sourcing_policy.md",
+    "keywords": ["purchase budget for the next quarter", "same twelve months one year earlier"],
+    "metric": "avg_price", "entity": "commodity",
+    "formula": "last_3m * (last_12m / prev_year_12m)",
+    "quantities": {
+      "last_3m": {"window": {"length": 3, "unit": "month", "anchor": "latest"}},
+      "last_12m": {"window": {"length": 12, "unit": "month", "anchor": "latest"}},
+      "prev_year_12m": {"window": {"length": 12, "unit": "month", "anchor": "previous_year_same_window"}}
+    },
+    "question_cues": ["budget", "budgeting rule", "budget price", "plan with"],
+    "question_templates": {"en": [
+      "Using our budgeting rule, what {pt} price of {c} should we budget for next quarter?",
+      "According to the sourcing policy, what is the budget price for {c} next quarter?",
+      "Apply the quarterly budgeting rule in our documents to {c}: what price should we plan with?"]}
+  }
+}

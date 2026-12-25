@@ -1,0 +1,128 @@
+{
+  "g1_vung_gia_dat": {
+    "source": "human_policy_2.md", "keywords": ["vùng giá đắt", "12 tháng gần nhất", "từ 8% trở lên"],
+    "metric": "avg_price", "entity": "market", "pricetype": "Wholesale",
+    "window": {"length": 12, "unit": "month", "anchor": "latest"}, "reference": {"scope": "national"},
+    "operator": ">=", "threshold": {"value": 8, "unit": "percent", "relative_to": "reference"}, "aggregate_over": null,
+    "verdict_labels": {"true": "vùng giá đắt", "false": "không thuộc vùng giá đắt"},
+    "question_cues": ["vùng giá đắt", "danh sách vùng giá đắt"],
+    "question_templates": {"vi": ["Theo quy chế, hiện {m} có bị xếp vào vùng giá đắt đối với {c} không?",
+                                  "Khi Phòng Nghiệp vụ lập danh sách vùng giá đắt cho {c} quý này, {m} có phải đưa vào danh sách không?"]},
+    "question_templates_numeric": {"vi": ["Giá bán buôn trung bình 12 tháng của {c} tại {m} cao hơn hay thấp hơn mức toàn quốc bao nhiêu phần trăm?"]}
+  },
+  "g2_diem_thu_mua": {
+    "source": "human_policy_2.md", "keywords": ["điểm thu mua tiềm năng", "giá bán lẻ trung bình 6 tháng", "trên 12%"],
+    "metric": "avg_price", "entity": "market", "pricetype": "Retail",
+    "window": {"length": 6, "unit": "month", "anchor": "latest"}, "reference": {"scope": "national"},
+    "operator": "<", "threshold": {"value": -12, "unit": "percent", "relative_to": "reference"}, "aggregate_over": null,
+    "verdict_labels": {"true": "điểm thu mua tiềm năng", "false": "không phải điểm thu mua tiềm năng"},
+    "question_cues": ["điểm thu mua tiềm năng", "hợp đồng khung"],
+    "question_templates": {"vi": ["{m} có được coi là điểm thu mua tiềm năng cho {c} theo quy chế hiện nay không?",
+                                  "Có nên đề xuất ký hợp đồng khung mua {c} tại {m} dựa trên tiêu chí điểm thu mua tiềm năng không?"]},
+    "question_templates_numeric": {"vi": ["Giá bán lẻ {c} trung bình 6 tháng gần nhất ở {m} thấp hơn toàn quốc bao nhiêu phần trăm?"]}
+  },
+  "g3_countersign": {
+    "source": "human_policy_2.md", "keywords": ["countersigned by the Regional Head", "1,500 VND/kg", "surcharge list"],
+    "metric": "avg_price", "entity": "market", "pricetype": "Wholesale", "perturb": false,
+    "window": {"length": 3, "unit": "month", "anchor": "latest"}, "reference": {"scope": "national"},
+    "operator": ">", "threshold": {"value": 1500, "unit": "absolute", "relative_to": "reference"}, "aggregate_over": null,
+    "verdict_labels": {"true": "countersignature required", "false": "no countersignature required"},
+    "question_cues": ["countersign", "surcharge list", "regional head"],
+    "question_templates": {"en": ["Do purchase orders for {c} at {m} currently require the Regional Head's countersignature?",
+                                  "Is {m} on this month's surcharge list for {c}?"]},
+    "question_templates_numeric": {"en": ["By how many VND/kg is the 3-month average wholesale price of {c} at {m} above or below the national average?"]}
+  },
+  "g4_nguon_hang_on_dinh": {
+    "source": "human_policy_2.md", "keywords": ["nguồn hàng ổn định", "quý dương lịch liền trước", "dưới 95%"],
+    "metric": "avg_price", "entity": "market", "pricetype": "Wholesale",
+    "window": {"length": 1, "unit": "quarter", "anchor": "previous_calendar_quarter"}, "reference": {"scope": "national"},
+    "operator": "<", "threshold": {"value": -5, "unit": "percent", "relative_to": "reference"}, "aggregate_over": null,
+    "verdict_labels": {"true": "nguồn hàng ổn định", "false": "không phải nguồn hàng ổn định"},
+    "question_cues": ["nguồn hàng ổn định", "chỉ tiêu mua dự trữ", "diện ưu tiên"],
+    "question_templates": {"vi": ["{m} có phải là nguồn hàng ổn định cho {c} trong quý này không?",
+                                  "Khi phân bổ chỉ tiêu mua dự trữ {c} quý này, {m} có thuộc diện ưu tiên không?"]},
+    "question_templates_numeric": {"vi": ["Trong quý vừa rồi, giá bán buôn trung bình {c} tại {m} bằng bao nhiêu phần trăm mức toàn quốc?"]},
+    "numeric_kind": "ratio_percent"
+  },
+  "g5_dem_khan_hiem": {
+    "source": "human_policy_2.md", "keywords": ["khan hiếm cục bộ", "từ 10% trở lên", "từ 5 chợ trở lên"],
+    "metric": "avg_price", "entity": "market", "pricetype": "Retail",
+    "window": {"length": 1, "unit": "month", "anchor": "latest"}, "reference": {"scope": "national"},
+    "operator": ">=", "threshold": {"value": 10, "unit": "percent", "relative_to": "reference"}, "aggregate_over": "market",
+    "verdict_labels": {"true": "giá cao", "false": "không cao"},
+    "question_cues": ["bao nhiêu chợ", "khan hiếm cục bộ", "những chợ nào", "xuất kho"],
+    "question_templates": {"vi": ["Tháng này có bao nhiêu chợ có giá bán lẻ {c} cao hơn toàn quốc từ 10% trở lên?",
+                                  "Những chợ nào đang làm {c} bị tính vào diện giá cao tháng này, và đã đủ 5 chợ để Cục trưởng xem xét xuất kho chưa?"]},
+    "question_templates_second_level": {"vi": ["{c} hiện có đang ở tình trạng khan hiếm cục bộ theo quy chế không?"]}
+  },
+  "g6_narrow_supply": {
+    "source": "human_policy_2.md", "keywords": ["narrow supply base", "no more than 2 markets", "more than 5% below"],
+    "metric": "avg_price", "entity": "market", "pricetype": "Wholesale",
+    "window": {"length": 12, "unit": "month", "anchor": "latest"}, "reference": {"scope": "national"},
+    "operator": "<", "threshold": {"value": -5, "unit": "percent", "relative_to": "reference"}, "aggregate_over": "market",
+    "verdict_labels": {"true": "below", "false": "not below"},
+    "question_cues": ["how many markets", "narrow-supply", "narrow supply", "planning department review"],
+    "question_templates": {"en": ["How many markets have a 12-month average wholesale price of {c} more than 5% below the national average?"]},
+    "question_templates_second_level": {"en": ["Is {c} currently classified as a narrow-supply commodity?",
+                                               "Does the annual purchase plan for {c} need a Planning Department review under the narrow-supply rule?"]}
+  },
+  "g7_canh_bao_do": {
+    "source": "human_policy_2.md", "keywords": ["cảnh báo đỏ", "tăng trên 15%", "tháng liền trước"],
+    "metric": "pct_change", "entity": "commodity", "pricetype": "Wholesale", "change_mode": "point_to_point",
+    "window": {"length": 1, "unit": "month", "anchor": "latest"}, "reference": null,
+    "operator": ">", "threshold": {"value": 15, "unit": "percent", "relative_to": null}, "aggregate_over": null,
+    "verdict_labels": {"true": "cảnh báo đỏ", "false": "không cảnh báo đỏ"},
+    "question_cues": ["cảnh báo đỏ", "phương án xuất kho", "so với tháng trước"],
+    "question_templates": {"vi": ["Phòng Kho vận có phải chuẩn bị phương án xuất kho {c} theo cảnh báo đỏ không?"]},
+    "question_templates_numeric": {"vi": ["Giá bán buôn trung bình toàn quốc của {c} tháng này tăng hay giảm bao nhiêu phần trăm so với tháng trước?"]}
+  },
+  "g8_nang_chi_tieu": {
+    "source": "human_policy_2.md", "keywords": ["nâng thêm 20%", "giảm từ 10% trở lên", "3 tháng liền trước đó"],
+    "metric": "pct_change", "entity": "market", "pricetype": "Wholesale", "change_mode": "window_average",
+    "window": {"length": 3, "unit": "month", "anchor": "latest"}, "reference": {"scope": "previous_window"},
+    "operator": "<=", "threshold": {"value": -10, "unit": "percent", "relative_to": null}, "aggregate_over": null,
+    "verdict_labels": {"true": "được nâng chỉ tiêu", "false": "không được nâng chỉ tiêu"},
+    "question_cues": ["nâng thêm 20%", "nâng chỉ tiêu", "chỉ tiêu mua dự trữ", "so với kỳ trước"],
+    "question_templates": {"vi": ["Chỉ tiêu mua dự trữ {c} tại {m} kỳ sau có được nâng thêm 20% theo quy chế không?",
+                                  "Giá {c} ở {m} có giảm đủ 10% so với kỳ trước để Trưởng phòng Kế hoạch phê duyệt nâng chỉ tiêu không?"]},
+    "question_templates_numeric": {"vi": ["Giá bán buôn trung bình {c} tại {m} 3 tháng gần nhất thay đổi bao nhiêu phần trăm so với 3 tháng trước đó?"]}
+  },
+  "g9_budget_revision": {
+    "source": "human_policy_2.md", "keywords": ["procurement budget", "same 6 months in the previous year", "more than 20% higher"],
+    "metric": "pct_change", "entity": "commodity", "pricetype": "Wholesale", "change_mode": "window_average",
+    "window": {"length": 6, "unit": "month", "anchor": "latest"}, "reference": {"scope": "previous_year_same_window"},
+    "operator": ">", "threshold": {"value": 20, "unit": "percent", "relative_to": null}, "aggregate_over": null,
+    "verdict_labels": {"true": "budget revision required", "false": "no budget revision required"},
+    "question_cues": ["procurement budget", "re-submitted", "year-on-year", "budget rule"],
+    "question_templates": {"en": ["Does the procurement budget for {c} have to be revised and re-submitted to the Director this month?",
+                                  "Has {c} crossed the 20% year-on-year threshold set in the budget rule?"]},
+    "question_templates_numeric": {"en": ["By what percentage is the national 6-month average wholesale price of {c} above or below the same period last year?"]}
+  },
+  "g10_gia_mua_ke_hoach": {
+    "source": "human_policy_2.md", "keywords": ["Giá mua kế hoạch", "60% giá bán buôn trung bình của chợ", "40% giá bán buôn trung bình toàn quốc"],
+    "metric": "avg_price", "entity": "market", "pricetype": "Wholesale",
+    "formula": "0.6 * cho_3thang + 0.4 * toan_quoc_12thang",
+    "quantities": {"cho_3thang": {"window": {"length": 3, "unit": "month", "anchor": "latest"}, "scope": "subject"},
+                   "toan_quoc_12thang": {"window": {"length": 12, "unit": "month", "anchor": "latest"}}},
+    "question_cues": ["giá mua kế hoạch", "giá kế hoạch", "dự toán"],
+    "question_templates": {"vi": ["Giá mua kế hoạch của {c} tại {m} hiện nay là bao nhiêu VND/kg?"]}
+  },
+  "g11_coefficient": {
+    "source": "human_policy_2.md", "keywords": ["regional price coefficient", "divided by the national average wholesale price"],
+    "metric": "avg_price", "entity": "market", "pricetype": "Wholesale",
+    "formula": "market_6m / national_6m",
+    "quantities": {"market_6m": {"window": {"length": 6, "unit": "month", "anchor": "latest"}, "scope": "subject"},
+                   "national_6m": {"window": {"length": 6, "unit": "month", "anchor": "latest"}}},
+    "question_cues": ["price coefficient", "coefficient of"],
+    "question_templates": {"en": ["What is the current regional price coefficient of {m} for {c}?"]}
+  },
+  "g11c_high_cost": {
+    "source": "human_policy_2.md", "keywords": ["high-cost group", "coefficient above 1.10"],
+    "metric": "avg_price", "entity": "market", "pricetype": "Wholesale",
+    "window": {"length": 6, "unit": "month", "anchor": "latest"}, "reference": {"scope": "national"},
+    "operator": ">", "threshold": {"value": 10, "unit": "percent", "relative_to": "reference"}, "aggregate_over": null,
+    "verdict_labels": {"true": "high-cost group", "false": "not in the high-cost group"},
+    "question_cues": ["high-cost group", "high-cost"],
+    "question_templates": {"en": ["Is {m} in the high-cost group for {c} this quarter?"]}
+  }
+}

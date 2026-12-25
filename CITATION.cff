@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code or the MixedRule-QA benchmark, please cite the paper below."
+title: "mixedrule-qa: rule-grounded evaluation of mixed questions in hybrid RAG over business data (code, benchmark and corpora)"
+authors:
+  - family-names: Tran
+    given-names: Nhuom Van
+    affiliation: FPT University, Ha Noi, Viet Nam
+  - family-names: Nguyen
+    given-names: Hai Thanh
+    affiliation: Can Tho University, Can Tho, Viet Nam
+license: MIT
+repository-code: https://github.com/TranNhuomedu/mixedrule-qa
+preferred-citation:
+  type: article
+  title: "Taking the Rule out of the Language Model: Rule-Grounded Evaluation of Mixed Questions in Hybrid Retrieval-Augmented Generation over Business Data"
+  authors:
+    - family-names: Tran
+      given-names: Nhuom Van
+    - family-names: Nguyen
+      given-names: Hai Thanh
+  year: 2026
+  notes: "Under review; journal, volume and DOI to be added on publication. The hybrid RAG baseline is described in: Tran, N.V., Nguyen, H.T.: AgriPrice-RAG: On-Premise Hybrid Retrieval-Augmented Generation with QLoRA-Tuned Text-to-SQL for Agricultural Market Intelligence. TAIMMA 2027 (https://github.com/TranNhuomedu/agriprice-rag)."

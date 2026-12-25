@@ -1,0 +1,1 @@
+{"id": "M001", "question": "<question elicited from a manager>", "decision_type": "diagnostic", "evidence": "mixed", "gold_value": null, "gold_text": "<expected answer>", "gold_sql": null, "gold_doc": null}

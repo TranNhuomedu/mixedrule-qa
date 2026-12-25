@@ -1,0 +1,145 @@
+{
+  "expensive_market": {
+    "source": "procurement_policy.md",
+    "keywords": [
+      "classified as \"expensive\"",
+      "8 percent above the national average"
+    ],
+    "metric": "avg_price",
+    "entity": "market",
+    "window": {
+      "length": 12,
+      "unit": "month",
+      "anchor": "latest"
+    },
+    "reference": {
+      "scope": "national"
+    },
+    "operator": ">",
+    "threshold": {
+      "value": 8,
+      "unit": "percent",
+      "relative_to": "reference"
+    },
+    "aggregate_over": null,
+    "verdict_labels": {
+      "true": "expensive",
+      "false": "not expensive"
+    },
+    "question_cues": [
+      "expensive market",
+      "an expensive",
+      "thị trường đắt",
+      "xếp loại đắt",
+      "expensive for"
+    ]
+  },
+  "count_expensive_markets": {
+    "source": "procurement_policy.md",
+    "keywords": [
+      "how many markets",
+      "classified as expensive"
+    ],
+    "metric": "avg_price",
+    "entity": "market",
+    "window": {
+      "length": 12,
+      "unit": "month",
+      "anchor": "latest"
+    },
+    "reference": {
+      "scope": "national"
+    },
+    "operator": ">",
+    "threshold": {
+      "value": 8,
+      "unit": "percent",
+      "relative_to": "reference"
+    },
+    "aggregate_over": "market",
+    "question_cues": [
+      "how many markets",
+      "classified as expensive",
+      "bao nhiêu thị trường",
+      "how many",
+      "markets meet",
+      "bao nhiêu",
+      "bao nhiêu thị trường"
+    ],
+    "passage_keywords": [
+      "classified as \"expensive\"",
+      "8 percent above the national average"
+    ]
+  },
+  "forward_contract_approval": {
+    "source": "rice_export_policy.md",
+    "keywords": [
+      "rises by more than 10 percent over three months"
+    ],
+    "metric": "pct_change",
+    "entity": "commodity",
+    "window": {
+      "length": 3,
+      "unit": "month",
+      "anchor": "latest"
+    },
+    "reference": null,
+    "operator": ">",
+    "threshold": {
+      "value": 10,
+      "unit": "percent",
+      "relative_to": null
+    },
+    "verdict_labels": {
+      "true": "approval required",
+      "false": "no approval required"
+    },
+    "question_cues": [
+      "forward contract",
+      "approval rule",
+      "three months",
+      "hợp đồng kỳ hạn",
+      "phê duyệt"
+    ]
+  },
+  "quarterly_budget": {
+    "source": "procurement_policy.md",
+    "keywords": [
+      "Purchase budgets for the next quarter",
+      "trailing twelve-month inflation"
+    ],
+    "metric": "avg_price",
+    "entity": "commodity",
+    "formula": "same_quarter_last_year * (last_12m / prior_12m)",
+    "quantities": {
+      "same_quarter_last_year": {
+        "window": {
+          "length": 1,
+          "unit": "quarter",
+          "anchor": "same_quarter_previous_year"
+        }
+      },
+      "last_12m": {
+        "window": {
+          "length": 12,
+          "unit": "month",
+          "anchor": "latest"
+        }
+      },
+      "prior_12m": {
+        "window": {
+          "length": 12,
+          "unit": "month",
+          "anchor": "previous_window"
+        }
+      }
+    },
+    "question_cues": [
+      "budget",
+      "budgeting rule",
+      "ngân sách",
+      "next quarter",
+      "quý tới"
+    ]
+  }
+}
